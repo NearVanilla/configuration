@@ -48,9 +48,6 @@ plugins:
 - checksum: 4febe9216f7ccc133f0071c0a055e322882726f4
   name: SignedVelocity
   version: 1.5.0
-- checksum: 0b08ea159803255e91e3b2b708608efc31845833
-  name: PaperTweaks
-  version: 0.7.3
 - checksum: d1cd4ef15eac3f5de887f960e41e6f4a18f307ed
   name: HuntTheAdmins
   version: 1.0-SNAPSHOT
@@ -63,7 +60,7 @@ plugins:
 - checksum: e2107fdc2bda5ef1c495ce5e607f898eb5c4d9d3
   name: ProtocolLib
   version: 5.5.0-SNAPSHOT
-- checksum: 459b1c7603b76396a36834842bf67ab6551d65bf
+- checksum: 49f4ee80741a19a7df4a98d8e311460125ccf42d
   name: IceCream
   version: 1.1-SNAPSHOT
 - checksum: f576038135551cb5549856bafec8d4f2456e1ba5

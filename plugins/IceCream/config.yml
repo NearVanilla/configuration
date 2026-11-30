@@ -1,4 +1,53 @@
 modules:
+  bannerlayers:
+    enabled: true
+    # The most layers the loom can put on a banner (6 to 16). Vanilla stops at 6, and the client
+    # draws at most 16.
+    max-layers: 16
+  persistentheads:
+    enabled: true
+  coordinateshud:
+    enabled: true
+    # Ticks between refreshes of the HUD in the action bar (at least 1). 20 ticks = 1 second.
+    update-interval-ticks: 2
+    # Show the HUD to players who have never toggled it. Players can still turn it off.
+    enabled-by-default: false
+    # Seconds the HUD steps aside after another module or the game shows an action bar message,
+    # such as the Anti-AFK countdown, Vine Growth's and Growth Freeze's messages, "You can sleep
+    # only at night" or the dismount hint. 0 never steps aside.
+    pause-seconds: 3
+    # The action bar line. Placeholders: <x>, <y>, <z>, <direction> (N, NE, E...) and <time> (HH:mm).
+    hud: '<gold>XYZ: <white><x> <y> <z></white>  <direction>      <time></gold>'
+    messages:
+      'true': <green>HUD toggled ON</green>
+      'false': <green>HUD toggled OFF</green>
+      toggled-for: <gray><italic>HUD toggled for <count> players</italic></gray>
+  silencemobs:
+    enabled: true
+    # Name tag names that silence the mob they are used on. Not case sensitive.
+    trigger-names:
+    - silence me
+    - silence_me
+    # MiniMessage name given to a mob once it is silenced. Leave empty to keep the name tag's name.
+    silenced-name: silenced
+  growthfreeze:
+    enabled: true
+    messages:
+      frozen: <gray>Growth <aqua>frozen</aqua></gray>
+      resumed: <gray>Growth <green>resumed</green></gray>
+      # Shown when bone meal is used on a frozen plant. The bone meal is not used up.
+      bone-meal-blocked: <gray>This plant's growth is <aqua>frozen</aqua></gray>
+  tag:
+    enabled: true
+    # Tell everyone when someone becomes "it", or stops playing while "it".
+    show-messages: true
+    # Seconds a new "it" has to wait before they can tag someone (0 to 86400).
+    cooldown-seconds: 0
+    # Keep the tag item in its holder's inventory: it cannot be dropped, moved into any other
+    # inventory, used on mobs or lost on death.
+    prevent-tag-destruction: true
+  playerstatus:
+    enabled: true
   info:
     enabled: true
   trialvaultreset:
@@ -73,9 +122,14 @@ modules:
   mutedeaths:
     enabled: true
   oneplayersleep:
+    wake-button:
+      # Let anyone click [Wake up] to cancel a sleep and keep the night. When off it is struck through.
+      enabled: true
+      # MiniMessage text shown on hovering or clicking the struck-through button. Empty uses a default.
+      disabled-reason: ''
     enabled: true
     # Total night speed while sleeping; fractions are supported, minimum 1.0.
-    multiplier: 10.0
+    multiplier: 15.0
   playerheaddrops:
     enabled: true
     drop-chance: 1.0
