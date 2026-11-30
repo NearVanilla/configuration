@@ -129,7 +129,7 @@ modules:
       disabled-reason: ''
     enabled: true
     # Total night speed while sleeping; fractions are supported, minimum 1.0.
-    multiplier: 10.0
+    multiplier: 15.0
   playerheaddrops:
     enabled: true
     drop-chance: 1.0
