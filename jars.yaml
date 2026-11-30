@@ -48,9 +48,6 @@ plugins:
 - checksum: 4febe9216f7ccc133f0071c0a055e322882726f4
   name: SignedVelocity
   version: 1.5.0
-- checksum: 0b08ea159803255e91e3b2b708608efc31845833
-  name: PaperTweaks
-  version: 0.7.3
 - checksum: d1cd4ef15eac3f5de887f960e41e6f4a18f307ed
   name: HuntTheAdmins
   version: 1.0-SNAPSHOT
