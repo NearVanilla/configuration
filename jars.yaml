@@ -6,7 +6,7 @@ plugins:
 - checksum: b3422d77efb3f4a4a7b469ad27c2a3b979cc431e
   name: MiniMOTD
   version: 2.2.5
-- checksum: 4b9ae7d4f4e7dea0044beac6a3d4d6a0302ddc72
+- checksum: dddbd1d4b2d4c1f45cadfa488686ed7bee23a1d8
   name: bat
   version: 1.1.5
 - checksum: 3c8c9a14a76520dbd9d2b41fd9d1138a26210fc6
