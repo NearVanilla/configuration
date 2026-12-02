@@ -14,15 +14,13 @@ scoreboard objectives add tt_Blackstone minecraft.mined:minecraft.blackstone "Tu
 scoreboard objectives add tt_SoulSand minecraft.mined:minecraft.soul_sand "Tunnel: Soul Sand Mined"
 scoreboard objectives add tt_SoulSoil minecraft.mined:minecraft.soul_soil "Tunnel: Soul Soil Mined"
 scoreboard objectives add tt_Magma minecraft.mined:minecraft.magma_block "Tunnel: Magma Block Mined"
+scoreboard objectives add tt_Gravel minecraft.mined:minecraft.gravel "Tunnel: Gravel Mined"
 scoreboard objectives add tt_NetherGoldOre minecraft.mined:minecraft.nether_gold_ore "Tunnel: Nether Gold Ore Mined"
 scoreboard objectives add tt_QuartzOre minecraft.mined:minecraft.nether_quartz_ore "Tunnel: Nether Quartz Ore Mined"
 scoreboard objectives add tt_AncientDebris minecraft.mined:minecraft.ancient_debris "Tunnel: Ancient Debris Mined"
 scoreboard objectives add tt_Glowstone minecraft.mined:minecraft.glowstone "Tunnel: Glowstone Mined"
 
-# Gravel is tracked for the stats but left out of tt_Total: it is mined in the Overworld too.
-scoreboard objectives add tt_Gravel minecraft.mined:minecraft.gravel "Tunnel: Gravel Mined"
-
-# Per-player total of the blocks above. "modify" also applies the look to an existing objective.
+# Per-player total of the blocks above, mined in the Nether. "modify" also applies the look to an existing objective.
 scoreboard objectives add tt_Total dummy "Nether Tunnel Digging"
 scoreboard objectives modify tt_Total displayname {"text":"Nether Tunnel Digging","color":"#BA4F4F","bold":true}
 scoreboard objectives modify tt_Total numberformat styled {"color":"#FF0059"}
@@ -37,8 +35,9 @@ scoreboard players operation !zline tt_Total = !total tt_Total
 scoreboard players display name !zline tt_Total ""
 scoreboard players display numberformat !zline tt_Total blank
 
-# Scratch values used while adding up
+# Scratch values used while adding up, and each player's block count at the last update
 scoreboard objectives add tt_calc dummy
+scoreboard objectives add tt_last dummy
 
 # /trigger tunnel shows or hides the sidebar for the player who runs it
 scoreboard objectives add tunnel trigger "Toggle the tunnel sidebar"

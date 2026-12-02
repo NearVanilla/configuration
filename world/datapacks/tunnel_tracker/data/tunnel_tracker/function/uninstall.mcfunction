@@ -11,4 +11,5 @@ team remove tunnel_tracker
 tag @a remove tt_seen
 scoreboard objectives remove tunnel
 scoreboard objectives remove tt_calc
+scoreboard objectives remove tt_last
 tellraw @s {"text":"Tunnel tracker stopped. The tt_* mined scores and tt_Total are kept.","color":"gray"}
