@@ -1,0 +1,13 @@
+{
+	"pack": {
+		"description": "Tunnel Tracker: counts Nether blocks mined, with a per-player sidebar toggle",
+		"min_format": [
+			121,
+			0
+		],
+		"max_format": [
+			121,
+			0
+		]
+	}
+}
