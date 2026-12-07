@@ -90,15 +90,8 @@ def block_to_region_coord(coord: int) -> int:
 
 
 EXCLUSIONS = [
-    Square(x1=1111, z1=1111, x2=-1111, z2=-1111),  # Spawn island
-    Square(x1=-2, z1=999995, x2=2, z2=1000001),  # Buk's 1mil platform
-    Square(x1=153, z1=-1837, x2=132, z2=-1817),  # Demo & Sunny Shulker Farm
-    Square(x1=-550, z1=500, x2=550, z2=1550),  # Astral's End Base
-    Square(x1=-372, z1=-1020, x2=-406, z2=-986),  # Dynant's Wither Rose Farm
-    Square(x1=-1018, z1=1000000, x2=-1016, z2=1000002),  # Kera's 1mil area
-    Square(x1=-634, z1=850, x2=-794, z2=690), # w0ix's Farm
-    Square(x1=1103, z1=-720, x2=1056, z2=-767), # Skinra and luv_cake's Shulker Farm
-    Square(x1=-242, z1=-1650, x2=-15, z2=-1423), # Internal_Limes17's and Muffinz's Private Mapart Platform
+    Square(x1=37, z1=1295, x2=75, z2=1255),  # Tutadventures's Shulker Farm
+    Square(x1=2655, z1=-900, x2=2609, z2=-845),  # Sunny223's Shulker Farm
 ]
 
 
@@ -120,11 +113,12 @@ def get_mca_regions(dimension_dir: str) -> Iterable[Region]:
 
 def delete_mca_regions(dimension_dir: str, regions_to_delete: Iterable[Region]):
     subdirs = ("region", "poi", "entities")
-    subdir_paths = tuple(Path(dimension_dir) / subdir for subdir in subdirs)
-    if not all(subdir.exists() for subdir in subdir_paths):
-        raise ValueError(
-            f"One of required subdirs for dimension '{dimension_dir}' does not exist!"
-        )
+    # Only region/ is guaranteed - poi/ and entities/ only appear once something needs them
+    subdir_paths = tuple(
+        path
+        for path in (Path(dimension_dir) / subdir for subdir in subdirs)
+        if path.exists()
+    )
     to_delete = []
     for region in regions_to_delete:
         for subdir in subdir_paths:
@@ -150,6 +144,10 @@ def cli():
     "--mcaselector-jar", default="mcaselector.jar", help="The path to mcaselector jar"
 )
 def reset_end(dimension_dir: str, mcaselector_jar: str):
+    if not (Path(dimension_dir) / "region").exists():
+        print("The End has not been generated yet (no region dir) - nothing to reset")
+        return
+
     regions = set(get_mca_regions(dimension_dir))
     for exclusion in EXCLUSIONS:
         regions = regions.difference(exclusion.get_spanned_regions())
