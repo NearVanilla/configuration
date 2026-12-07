@@ -90,6 +90,7 @@ def block_to_region_coord(coord: int) -> int:
 
 
 EXCLUSIONS = [
+    Square(x1=1111, z1=1111, x2=-1111, z2=-1111),  # Spawn island
     Square(x1=37, z1=1295, x2=75, z2=1255),  # Tutadventures's Shulker Farm
     Square(x1=2655, z1=-900, x2=2609, z2=-845),  # Sunny223's Shulker Farm
 ]
