@@ -1,6 +1,6 @@
 platform: Paper
 plugins:
-- checksum: b352b197889c5cb2179778923bb80045429ccd7c
+- checksum: f2354916fda76192e50c4fe047f851a3b6d05002
   name: ArmorStandEditor
   version: 26.3-52.1
 - checksum: 8d5a063d7a5bda9ceb355e37801f3ee5cb4fbaba
