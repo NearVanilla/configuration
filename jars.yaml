@@ -73,5 +73,5 @@ plugins:
   name: DiscordSRV
   version: 1.30.5
 version:
-  build: 253
+  build: 277
   name: '26.3'
