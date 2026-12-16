@@ -60,7 +60,7 @@ plugins:
 - checksum: e2107fdc2bda5ef1c495ce5e607f898eb5c4d9d3
   name: ProtocolLib
   version: 5.5.0-SNAPSHOT
-- checksum: 49f4ee80741a19a7df4a98d8e311460125ccf42d
+- checksum: 28709da35eacc83830333443f9a52969ec17025a
   name: IceCream
   version: 1.1-SNAPSHOT
 - checksum: f576038135551cb5549856bafec8d4f2456e1ba5
