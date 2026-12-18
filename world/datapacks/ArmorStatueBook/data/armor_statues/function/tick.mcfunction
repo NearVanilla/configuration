@@ -7,7 +7,7 @@
 #
 schedule function armor_statues:tick 1t
 
-execute as @e[tag=as_shrine] at @s run particle minecraft:enchant ~ ~ ~ 0.5 0.5 0.5 0.25 5
+execute if score #as_shrine_loaded as_help matches 1.. as @e[type=area_effect_cloud,tag=as_shrine] at @s run particle minecraft:enchant ~ ~ ~ 0.5 0.5 0.5 0.25 5
 #
 # If book crafting is enabled, check for players holding a written book titled "Statues"
 #
