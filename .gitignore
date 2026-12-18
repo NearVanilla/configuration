@@ -63,3 +63,4 @@ __pycache__/
 .HARD_FAILED
 .NO_UNPATCH
 .NO_PULL
+/.STOP_SERVER
