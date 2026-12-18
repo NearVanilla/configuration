@@ -4,10 +4,10 @@
 
 ## Keeping the servers down after a restart
 
-If you need to do some manual work while the servers are down, create the `STOP_SERVER` file in the root of the repo:
+If you need to do some manual work while the servers are down, create the `.STOP_SERVER` file in the root of the repo:
 
 ```sh
-touch STOP_SERVER
+touch .STOP_SERVER
 ```
 
 The next restart will run as usual, but instead of starting the servers it will send a Discord notification, delete the file and exit.

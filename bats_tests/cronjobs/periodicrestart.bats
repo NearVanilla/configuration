@@ -5,7 +5,7 @@ setup() {
     # Run a copy of the script in a throwaway repo, with all external commands stubbed
     repo="${BATS_TEST_TMPDIR}/repo"
     stubs="${BATS_TEST_TMPDIR}/stubs"
-    flag="${repo}/STOP_SERVER"
+    flag="${repo}/.STOP_SERVER"
     webhook="https://discord.invalid/api/webhooks/1/secret"
     export CALLS="${BATS_TEST_TMPDIR}/calls"
     export REAL_GIT="$(command -v git)"

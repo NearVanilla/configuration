@@ -29,7 +29,7 @@ readonly gitroot="$(git -C "${scriptdir}" rev-parse --show-toplevel)"
 cd "${gitroot}"
 
 # One-off flag - if present, servers are not started back up after being stopped
-readonly stop_server_file="${gitroot}/STOP_SERVER"
+readonly stop_server_file="${gitroot}/.STOP_SERVER"
 readonly env_file="${gitroot}/.env"
 
 show_restart_reason_message() {
