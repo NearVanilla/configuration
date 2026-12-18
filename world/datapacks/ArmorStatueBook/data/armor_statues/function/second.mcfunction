@@ -19,7 +19,8 @@ execute as @e[type=item_frame,tag=if_invisible] unless items entity @s contents 
 #
 # Check for players at the particle shrine
 #
-execute as @e[tag=as_shrine] at @s run function armor_statues:shrine/main
+execute store result score #as_shrine_loaded as_help if entity @e[type=area_effect_cloud,tag=as_shrine]
+execute if score #as_shrine_loaded as_help matches 1.. as @e[type=area_effect_cloud,tag=as_shrine] at @s run function armor_statues:shrine/main
 #
 # resets crafting advancement
 #

@@ -68,7 +68,7 @@ execute as @a[advancements={blazeandcave:mining/chestful_of_cobblestone=false}] 
 #tag @e[type=#minecraft:raiders,scores={bac_part_of_raid=1..}] add part_of_raid
 
 # # Full Stomach
-advancement grant @a[nbt={foodLevel:20,foodSaturationLevel:20.0f},gamemode=!spectator] only blazeandcave:farming/full_stomach
+advancement grant @a[gamemode=!spectator,advancements={blazeandcave:farming/full_stomach=false},predicate=blazeandcave:full_stomach] only blazeandcave:farming/full_stomach
 
 # # Castaway
 # If the player eats dried kelp their score begins to go up once per second
