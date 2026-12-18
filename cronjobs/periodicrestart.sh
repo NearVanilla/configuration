@@ -28,6 +28,10 @@ readonly scriptdir="$(dirname "${scriptpath}")"
 readonly gitroot="$(git -C "${scriptdir}" rev-parse --show-toplevel)"
 cd "${gitroot}"
 
+# One-off flag - if present, servers are not started back up after being stopped
+readonly stop_server_file="${gitroot}/STOP_SERVER"
+readonly env_file="${gitroot}/.env"
+
 show_restart_reason_message() {
   local -r server="${1?}"
   rcon_cli "${server}" tellraw @a '["",{"text":"Due to a ","color":"blue"},{"text":"bug","color":"dark_red"},{"text":" in the server, we need to ","color":"blue"},{"text":"restart periodically","color":"dark_red"},{"text":".","color":"blue"}]'
@@ -101,6 +105,28 @@ handle_backup() {
   done
 }
 
+get_webhook_url() {
+  [ -f "${env_file}" ] || return 0
+  # Read just the one variable - .env is in docker format, so might not be valid bash
+  sed -nE "s/^WEBHOOK_URL=[\"']?([^\"']*)[\"']?[[:space:]]*\$/\1/p" "${env_file}" | tail -n 1
+}
+
+# Runs in a subshell with tracing disabled, to not leak the webhook URL into logs
+notify() (
+  set +x
+  content="${1?}"
+  printf '%s\n' "${content}" >&2
+  webhook_url="$(get_webhook_url)"
+  if [ -z "${webhook_url}" ]; then
+    echo "WEBHOOK_URL is not set - skipping webhook notification" >&2
+    return 0
+  fi
+  curl --silent --show-error --fail --max-time 30 --output /dev/null \
+    --header "Content-Type: application/json" \
+    --data '{"content": "'"${content}"'"}' \
+    "${webhook_url}"
+)
+
 target_servers=( "${@}" )
 if [  "${#target_servers[@]}" -eq 0 ]; then
   for confdir in "${gitroot}"/server-config/*; do
@@ -129,4 +155,11 @@ docker compose stop "${target_servers[@]}"
 handle_backup
 git pull --ff-only --autostash
 git submodule update --init
+
+if [ -e "${stop_server_file}" ]; then
+  notify "Server stopped for manual intervention" || echo "Failed to send the notification"
+  rm "${stop_server_file}"
+  exit 0
+fi
+
 docker compose up -d --build "${target_servers[@]}" "website"
