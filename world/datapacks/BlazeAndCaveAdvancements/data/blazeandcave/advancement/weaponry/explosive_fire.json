@@ -23,6 +23,11 @@
 		"crossbow": {
 			"trigger": "minecraft:inventory_changed",
 			"conditions": {
+				"items": [
+					{
+						"items": "minecraft:crossbow"
+					}
+				],
 				"player": {
 					"type": "minecraft:entity_properties",
 					"entity": "this",
